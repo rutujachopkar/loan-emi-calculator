@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="app">
+
+        <header class="intro">
+            <div class="brand">
+                <span class="brand-symbol">₹</span>
+                <span>EMI Planner</span>
+            </div>
+
+            <p class="kicker">A CLEARER VIEW OF YOUR LOAN</p>
+
+            <h1>Plan your monthly<br>
+                <span>loan payment.</span>
+            </h1>
+
+            <p class="intro-copy">
+                Enter your loan details to estimate the instalment
+                and the amount you will repay.
+            </p>
+        </header>
+
+        <section class="calculator">
+
+            <div class="section-top">
+                <div>
+                    <p class="section-kicker">LOAN DETAILS</p>
+                    <h2>Your calculation</h2>
+                </div>
+                <span class="local-note">● Runs on this device</span>
+            </div>
+
+            <form id="loan-form" novalidate>
+
+                <div class="fields">
+
+                    <div class="field">
+                        <label for="amount">Loan amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="e.g. 500000"
+                            min="0.01"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="rate">
+                            Monthly interest rate (%)
+                        </label>
+                        <input
+                            type="number"
+                            id="rate"
+                            placeholder="e.g. 0.8333"
+                            min="0"
+                            required>
+                        <small>Enter monthly interest rate.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="months">
+                            Loan tenure (months)
+                        </label>
+                        <input
+                            type="number"
+                            id="months"
+                            placeholder="e.g. 60"
+                            min="1"
+                            step="1"
+                            required>
+                    </div>
+
+                </div>
+
+                <p id="feedback" class="feedback" role="alert"></p>
+
+                <div class="actions">
+                    <button type="submit" class="calculate-button">
+                        Calculate EMI ↗
+                    </button>
+
+                    <button type="reset" class="clear-button">
+                        Clear
+                    </button>
+                </div>
+
+            </form>
+
+            <section class="answer" id="answer" hidden>
+
+                <div class="monthly-payment">
+                    <div>
+                        <p class="answer-label">
+                            ESTIMATED MONTHLY EMI
+                        </p>
+                        <output id="emi-output">—</output>
+                    </div>
+                    <span class="estimate-pill">Estimate</span>
+                </div>
+
+                <div class="summary">
+
+                    <div class="summary-cell">
+                        <span>Loan principal</span>
+                        <strong id="principal-output">—</strong>
+                    </div>
+
+                    <div class="summary-cell">
+                        <span>Total interest</span>
+                        <strong id="interest-output">—</strong>
+                    </div>
+
+                    <div class="summary-cell">
+                        <span>Total repayment</span>
+                        <strong id="repayment-output">—</strong>
+                    </div>
+
+                </div>
+
+                <p class="disclaimer">
+                    This estimate excludes processing fees and other charges.
+                </p>
+
+            </section>
+
+        </section>
+
+        <aside class="formula-panel">
+            <p class="section-kicker">CALCULATION METHOD</p>
+            <h2>The EMI formula</h2>
+
+            <p class="equation">
+                EMI = P × R × (1 + R)<sup>N</sup>
+                ÷ [(1 + R)<sup>N</sup> − 1]
+            </p>
+
+            <ul>
+                <li><b>P</b> — Principal amount</li>
+                <li><b>R</b> — Monthly interest rate in decimal</li>
+                <li><b>N</b> — Number of monthly payments</li>
+            </ul>
+        </aside>
+
+    
+
+    </main>
+
+</body>
+</html>
